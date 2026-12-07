@@ -15,7 +15,7 @@ Five9 uses **Okta** as an identity broker. When authenticating via SSO, the flow
   Assertion       Cookies             Token             Metadata
 ```
 
-**Key Insight**: The SAML assertion must be **IdP-initiated** (not SP-initiated) to work programmatically. SP-initiated assertions contain an `InResponseTo` attribute that binds them to a specific browser session.
+The SAML assertion must be **IdP-initiated** (not SP-initiated) to work programmatically.
 
 ---
 
@@ -39,8 +39,8 @@ The `{okta_app_id}` comes from Five9's SSO configuration.
 
 The user must:
 - Exist in your IdP with the Five9 app assigned
-- Exist in Five9 with a matching email address
-- Have the appropriate role (Agent, Supervisor, Admin)
+- Exist in Five9, assigned to the SSO Policy, with the correct FederationID value
+- Have the appropriate role and permissions
 
 ### 3. For Programmatic Access (IdP API)
 
